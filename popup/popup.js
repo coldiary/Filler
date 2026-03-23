@@ -8,13 +8,30 @@ const AVATAR_COLORS = [
 
 async function init() {
   await renderProfiles();
+  await initSettings();
 
   document.getElementById('btn-add').addEventListener('click', () => {
     chrome.tabs.create({ url: chrome.runtime.getURL('profiles/profile-editor.html') });
   });
 
   document.getElementById('btn-settings').addEventListener('click', () => {
-    chrome.tabs.create({ url: chrome.runtime.getURL('settings/settings.html') });
+    const viewProfiles = document.getElementById('view-profiles');
+    const viewSettings = document.getElementById('view-settings');
+    const isShowingSettings = !viewSettings.hidden;
+
+    viewProfiles.hidden = !isShowingSettings;
+    viewSettings.hidden = isShowingSettings;
+  });
+}
+
+async function initSettings() {
+  const toggle = document.getElementById('toggle-listen');
+  const settings = await FillerStorage.getSettings();
+
+  toggle.checked = !!settings.listenToForms;
+
+  toggle.addEventListener('change', async () => {
+    await FillerStorage.updateSettings({ listenToForms: toggle.checked });
   });
 }
 

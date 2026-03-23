@@ -2,15 +2,20 @@
 // Creates a shadow-DOM panel prompting the user to save or update a profile.
 
 (() => {
-  // Prevent double injection
-  if (document.getElementById('filler-save-prompt-host')) return;
+  // Prevent registering multiple listeners across re-injections
+  if (window.__fillerSavePromptInstalled) return;
+  window.__fillerSavePromptInstalled = true;
 
   let extractedData = null;
   let existingProfiles = {};
 
-  // Listen for the data from the service worker
+  // Single persistent listener
   chrome.runtime.onMessage.addListener((message) => {
     if (message.type === 'SHOW_SAVE_PROMPT') {
+      // Remove any existing prompt before showing a new one
+      const existing = document.getElementById('filler-save-prompt-host');
+      if (existing) existing.remove();
+
       extractedData = message.data;
       loadProfilesAndShow();
     }
