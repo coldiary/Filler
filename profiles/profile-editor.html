@@ -3,74 +3,111 @@
 <head>
   <meta charset="UTF-8">
   <title>Filler — Profile Editor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="profile-editor.css">
 </head>
 <body>
   <div class="editor-container">
-    <h1 id="page-title">New Profile</h1>
+    <div class="page-header">
+      <h1 id="page-title">New Profile</h1>
+      <p id="page-subtitle">Create a new autofill profile for quick form filling.</p>
+    </div>
 
     <form id="profile-form">
-      <div class="field">
-        <label for="field-label">Profile Label *</label>
-        <input type="text" id="field-label" name="label" required placeholder="e.g. QA Standard User">
-      </div>
-
-      <h2>Name</h2>
-      <div class="field-row">
-        <div class="field">
-          <label for="field-firstName">First Name</label>
-          <input type="text" id="field-firstName" name="firstName" placeholder="Jane">
+      <!-- Label Section -->
+      <div class="form-section">
+        <div class="section-title">
+          <div class="section-icon purple">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          </div>
+          <h2>Profile</h2>
         </div>
         <div class="field">
-          <label for="field-lastName">Last Name</label>
-          <input type="text" id="field-lastName" name="lastName" placeholder="Doe">
+          <label for="field-label">Profile Label <span class="required">*</span></label>
+          <input type="text" id="field-label" name="label" required placeholder="e.g. QA Standard User">
         </div>
       </div>
 
-      <h2>Contact</h2>
-      <div class="field-row">
-        <div class="field">
-          <label for="field-email">Email</label>
-          <input type="email" id="field-email" name="email" placeholder="jane@example.com">
+      <!-- Name Section -->
+      <div class="form-section">
+        <div class="section-title">
+          <div class="section-icon blue">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <h2>Name</h2>
         </div>
-        <div class="field">
-          <label for="field-phone">Phone</label>
-          <input type="tel" id="field-phone" name="phone" placeholder="+1-555-123-4567">
+        <div class="field-row">
+          <div class="field">
+            <label for="field-firstName">First Name</label>
+            <input type="text" id="field-firstName" name="firstName" placeholder="Jane">
+          </div>
+          <div class="field">
+            <label for="field-lastName">Last Name</label>
+            <input type="text" id="field-lastName" name="lastName" placeholder="Doe">
+          </div>
         </div>
       </div>
 
-      <div class="field">
-        <label for="field-company">Company</label>
-        <input type="text" id="field-company" name="company" placeholder="Acme Corp">
+      <!-- Contact Section -->
+      <div class="form-section">
+        <div class="section-title">
+          <div class="section-icon green">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <h2>Contact</h2>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="field-email">Email</label>
+            <input type="email" id="field-email" name="email" placeholder="jane@example.com">
+          </div>
+          <div class="field">
+            <label for="field-phone">Phone</label>
+            <input type="tel" id="field-phone" name="phone" placeholder="+1-555-123-4567">
+          </div>
+        </div>
+        <div class="field">
+          <label for="field-company">Company</label>
+          <input type="text" id="field-company" name="company" placeholder="Acme Corp">
+        </div>
       </div>
 
-      <h2>Address</h2>
-      <div class="field">
-        <label for="field-addressLine1">Address Line 1</label>
-        <input type="text" id="field-addressLine1" name="addressLine1" placeholder="123 Main St">
-      </div>
-      <div class="field">
-        <label for="field-addressLine2">Address Line 2</label>
-        <input type="text" id="field-addressLine2" name="addressLine2" placeholder="Apt 4B">
-      </div>
-      <div class="field-row">
-        <div class="field">
-          <label for="field-city">City</label>
-          <input type="text" id="field-city" name="city" placeholder="Springfield">
+      <!-- Address Section -->
+      <div class="form-section">
+        <div class="section-title">
+          <div class="section-icon amber">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <h2>Address</h2>
         </div>
         <div class="field">
-          <label for="field-state">State / Province</label>
-          <input type="text" id="field-state" name="state" placeholder="IL">
-        </div>
-      </div>
-      <div class="field-row">
-        <div class="field">
-          <label for="field-zip">ZIP / Postal Code</label>
-          <input type="text" id="field-zip" name="zip" placeholder="62704">
+          <label for="field-addressLine1">Address Line 1</label>
+          <input type="text" id="field-addressLine1" name="addressLine1" placeholder="123 Main St">
         </div>
         <div class="field">
-          <label for="field-country">Country</label>
-          <input type="text" id="field-country" name="country" placeholder="US">
+          <label for="field-addressLine2">Address Line 2</label>
+          <input type="text" id="field-addressLine2" name="addressLine2" placeholder="Apt 4B">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="field-city">City</label>
+            <input type="text" id="field-city" name="city" placeholder="Springfield">
+          </div>
+          <div class="field">
+            <label for="field-state">State / Province</label>
+            <input type="text" id="field-state" name="state" placeholder="IL">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="field-zip">ZIP / Postal Code</label>
+            <input type="text" id="field-zip" name="zip" placeholder="62704">
+          </div>
+          <div class="field">
+            <label for="field-country">Country</label>
+            <input type="text" id="field-country" name="country" placeholder="US">
+          </div>
         </div>
       </div>
 

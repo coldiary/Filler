@@ -45,74 +45,181 @@
         :host { all: initial; }
         * { margin: 0; padding: 0; box-sizing: border-box; }
         .panel {
-          width: 320px;
+          width: 340px;
           background: #fff;
-          border-radius: 12px;
-          box-shadow: 0 8px 30px rgba(0,0,0,0.15), 0 0 0 1px rgba(0,0,0,0.05);
+          border-radius: 16px;
+          box-shadow: 0 12px 40px rgba(0,0,0,0.12), 0 0 0 1px rgba(0,0,0,0.04);
           overflow: hidden;
-          animation: slideUp 0.25s ease;
+          animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
           font-size: 14px;
-          color: #1a1a1a;
+          color: #1a1a2e;
         }
         @keyframes slideUp {
-          from { transform: translateY(20px); opacity: 0; }
-          to   { transform: translateY(0); opacity: 1; }
+          from { transform: translateY(16px) scale(0.98); opacity: 0; }
+          to   { transform: translateY(0) scale(1); opacity: 1; }
         }
         .panel-header {
-          padding: 14px 16px;
-          background: #f8f9fa;
-          border-bottom: 1px solid #e5e7eb;
+          padding: 16px 20px;
+          background: linear-gradient(135deg, #667eea 0%, #5a67d8 100%);
+          color: #fff;
           font-weight: 700;
           font-size: 14px;
           display: flex;
           justify-content: space-between;
           align-items: center;
         }
+        .header-left {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+        }
+        .header-icon {
+          width: 28px;
+          height: 28px;
+          background: rgba(255,255,255,0.2);
+          border-radius: 8px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          backdrop-filter: blur(4px);
+        }
         .btn-close {
-          background: none; border: none; cursor: pointer;
-          font-size: 18px; color: #9ca3af; line-height: 1;
+          background: rgba(255,255,255,0.15);
+          border: none;
+          cursor: pointer;
+          font-size: 16px;
+          color: rgba(255,255,255,0.8);
+          line-height: 1;
+          width: 28px;
+          height: 28px;
+          border-radius: 8px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transition: all 0.15s ease;
         }
-        .btn-close:hover { color: #374151; }
-        .panel-body { padding: 14px 16px; }
+        .btn-close:hover {
+          background: rgba(255,255,255,0.25);
+          color: #fff;
+        }
+        .panel-body { padding: 18px 20px; }
         .preview {
-          font-size: 12px; color: #6b7280;
-          margin-bottom: 12px; line-height: 1.5;
-          max-height: 120px; overflow-y: auto;
+          font-size: 12px;
+          color: #8b8fa3;
+          margin-bottom: 16px;
+          line-height: 1.6;
+          max-height: 120px;
+          overflow-y: auto;
+          background: #f8f9fc;
+          padding: 10px 12px;
+          border-radius: 10px;
+          border: 1px solid #eef0f6;
         }
-        .preview strong { color: #374151; }
+        .preview::-webkit-scrollbar {
+          width: 4px;
+        }
+        .preview::-webkit-scrollbar-thumb {
+          background: #d1d5db;
+          border-radius: 2px;
+        }
+        .preview strong { color: #4a4e69; }
         .field {
-          margin-bottom: 10px;
+          margin-bottom: 12px;
         }
         .field label {
-          display: block; font-size: 12px; font-weight: 500;
-          color: #374151; margin-bottom: 3px;
+          display: block; font-size: 12px; font-weight: 600;
+          color: #5a5e76; margin-bottom: 4px;
+          letter-spacing: 0.01em;
         }
         .field input, .field select {
-          width: 100%; padding: 6px 10px;
-          border: 1px solid #d1d5db; border-radius: 6px;
-          font-size: 13px;
+          width: 100%; padding: 8px 12px;
+          border: 1.5px solid #e2e4ed; border-radius: 9px;
+          font-size: 13px; font-family: inherit;
+          color: #1a1a2e;
+          background: #fafbfc;
+          transition: all 0.2s ease;
+        }
+        .field input:hover, .field select:hover {
+          border-color: #c8cbe0;
         }
         .field input:focus, .field select:focus {
-          outline: none; border-color: #2563eb;
+          outline: none;
+          border-color: #667eea;
+          background: #fff;
+          box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
         }
-        .actions { display: flex; gap: 8px; margin-top: 14px; }
+        .actions {
+          display: flex;
+          gap: 8px;
+          margin-top: 16px;
+        }
         .btn {
-          flex: 1; padding: 8px 12px; border: none; border-radius: 6px;
-          font-size: 13px; font-weight: 600; cursor: pointer;
+          flex: 1;
+          padding: 9px 14px;
+          border: none;
+          border-radius: 9px;
+          font-size: 13px;
+          font-weight: 600;
+          cursor: pointer;
+          font-family: inherit;
+          transition: all 0.2s ease;
         }
-        .btn-save { background: #2563eb; color: #fff; }
-        .btn-save:hover { background: #1d4ed8; }
-        .btn-dismiss { background: #f3f4f6; color: #374151; }
-        .btn-dismiss:hover { background: #e5e7eb; }
+        .btn-save {
+          background: linear-gradient(135deg, #667eea 0%, #5a67d8 100%);
+          color: #fff;
+          box-shadow: 0 2px 8px rgba(102,126,234,0.25);
+        }
+        .btn-save:hover {
+          box-shadow: 0 4px 16px rgba(102,126,234,0.35);
+          transform: translateY(-1px);
+        }
+        .btn-save:active {
+          transform: translateY(0);
+        }
+        .btn-dismiss {
+          background: #f5f6fa;
+          color: #5a5e76;
+          border: 1.5px solid #e2e4ed;
+        }
+        .btn-dismiss:hover {
+          background: #eef0f6;
+          border-color: #c8cbe0;
+        }
         .success {
-          padding: 20px; text-align: center;
-          font-weight: 600; color: #059669;
+          padding: 24px;
+          text-align: center;
+          animation: fadeIn 0.3s ease;
+        }
+        .success-icon {
+          width: 44px;
+          height: 44px;
+          margin: 0 auto 10px;
+          background: #ecfdf5;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: #10b981;
+        }
+        .success-text {
+          font-weight: 600;
+          color: #10b981;
+          font-size: 14px;
+        }
+        @keyframes fadeIn {
+          from { opacity: 0; transform: scale(0.95); }
+          to { opacity: 1; transform: scale(1); }
         }
       </style>
 
       <div class="panel">
         <div class="panel-header">
-          <span>Save Profile?</span>
+          <div class="header-left">
+            <div class="header-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            </div>
+            <span>Save Profile?</span>
+          </div>
           <button class="btn-close" id="btn-close">&times;</button>
         </div>
         <div class="panel-body" id="panel-body">
@@ -157,7 +264,18 @@
     });
 
     // Close
-    const close = () => host.remove();
+    let closing = false;
+    const close = () => {
+      if (closing) return;
+      closing = true;
+      const panel = shadow.querySelector('.panel');
+      panel.style.animation = 'none';
+      void panel.offsetHeight; // force reflow before transition
+      panel.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
+      panel.style.opacity = '0';
+      panel.style.transform = 'translateY(8px) scale(0.98)';
+      setTimeout(() => host.remove(), 200);
+    };
     shadow.getElementById('btn-close').addEventListener('click', close);
     shadow.getElementById('btn-dismiss').addEventListener('click', close);
 
@@ -178,8 +296,14 @@
       await chrome.runtime.sendMessage({ type: 'SAVE_PROFILE', profile });
 
       // Show success
-      shadow.getElementById('panel-body').innerHTML =
-        '<div class="success">Profile saved!</div>';
+      shadow.getElementById('panel-body').innerHTML = `
+        <div class="success">
+          <div class="success-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="success-text">Profile saved!</div>
+        </div>
+      `;
       setTimeout(close, 1500);
     });
 

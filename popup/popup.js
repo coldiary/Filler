@@ -1,5 +1,11 @@
 document.addEventListener('DOMContentLoaded', init);
 
+const AVATAR_COLORS = [
+  '#667eea', '#f093fb', '#4fd1c5', '#f6ad55',
+  '#fc8181', '#68d391', '#63b3ed', '#d6bcfa',
+  '#f687b3', '#76e4f7', '#9ae6b4', '#fbd38d',
+];
+
 async function init() {
   await renderProfiles();
 
@@ -10,6 +16,22 @@ async function init() {
   document.getElementById('btn-settings').addEventListener('click', () => {
     chrome.tabs.create({ url: chrome.runtime.getURL('settings/settings.html') });
   });
+}
+
+function getAvatarColor(label) {
+  let hash = 0;
+  for (let i = 0; i < label.length; i++) {
+    hash = label.charCodeAt(i) + ((hash << 5) - hash);
+  }
+  return AVATAR_COLORS[Math.abs(hash) % AVATAR_COLORS.length];
+}
+
+function getInitials(label) {
+  const words = (label || 'U').trim().split(/\s+/);
+  if (words.length >= 2) {
+    return (words[0][0] + words[1][0]).toUpperCase();
+  }
+  return words[0].substring(0, 2).toUpperCase();
 }
 
 async function renderProfiles() {
@@ -37,8 +59,11 @@ async function renderProfiles() {
     item.className = 'profile-item';
 
     const summary = buildSummary(profile);
+    const initials = getInitials(profile.label || 'Untitled');
+    const color = getAvatarColor(profile.label || 'Untitled');
 
     item.innerHTML = `
+      <div class="profile-avatar" style="background:${color}">${escHtml(initials)}</div>
       <div class="profile-info">
         <div class="profile-label">${escHtml(profile.label || 'Untitled')}</div>
         <div class="profile-summary">${escHtml(summary)}</div>
@@ -106,19 +131,17 @@ function showToast(msg) {
   if (!toast) {
     toast = document.createElement('div');
     toast.id = 'toast';
-    toast.style.cssText =
-      'position:fixed;bottom:12px;left:50%;transform:translateX(-50%);' +
-      'background:#111827;color:#fff;padding:6px 14px;border-radius:6px;' +
-      'font-size:12px;z-index:9999;opacity:0;transition:opacity 0.2s;';
+    toast.className = 'toast';
     document.body.appendChild(toast);
   }
   toast.textContent = msg;
-  toast.style.opacity = '1';
-  setTimeout(() => { toast.style.opacity = '0'; }, 2000);
+  toast.classList.add('visible');
+  clearTimeout(toast._timer);
+  toast._timer = setTimeout(() => { toast.classList.remove('visible'); }, 2200);
 }
 
 function escHtml(str) {
   const d = document.createElement('div');
-  d.textContent = str;
+  d.textContent = str || '';
   return d.innerHTML;
 }

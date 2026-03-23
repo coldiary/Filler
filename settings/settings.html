@@ -3,28 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <title>Filler — Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="settings.css">
 </head>
 <body>
   <div class="settings-container">
-    <h1>Settings</h1>
+    <div class="page-header">
+      <h1>Settings</h1>
+      <p>Configure how Filler works across your browser.</p>
+    </div>
 
-    <div class="setting-row">
-      <div class="setting-info">
-        <div class="setting-label">Listen to form submissions</div>
-        <div class="setting-desc">
-          When enabled, Filler will detect form submissions that contain address fields
-          and prompt you to save the data as a new profile or update an existing one.
+    <div class="settings-card">
+      <div class="setting-row">
+        <div class="setting-info">
+          <div class="setting-label">Listen to form submissions</div>
+          <div class="setting-desc">
+            Automatically detect form submissions with address fields and prompt you to save or update a profile.
+          </div>
         </div>
+        <label class="toggle">
+          <input type="checkbox" id="toggle-listen">
+          <span class="toggle-slider"></span>
+        </label>
       </div>
-      <label class="toggle">
-        <input type="checkbox" id="toggle-listen">
-        <span class="toggle-slider"></span>
-      </label>
     </div>
 
     <div class="setting-footer">
-      <p>All data is stored locally on this device.</p>
+      <p>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        All data is stored locally on this device.
+      </p>
     </div>
   </div>
 

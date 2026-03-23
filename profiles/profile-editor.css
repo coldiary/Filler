@@ -5,61 +5,140 @@
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background: #f3f4f6;
-  color: #1a1a1a;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #f5f6fa;
+  color: #1a1a2e;
   font-size: 14px;
+  min-height: 100vh;
 }
 
 .editor-container {
-  max-width: 560px;
-  margin: 40px auto;
+  max-width: 580px;
+  margin: 48px auto;
+  padding: 0 20px 48px;
+}
+
+/* ── Page header ─────────────────────────────── */
+
+.page-header {
+  margin-bottom: 28px;
+}
+
+.page-header h1 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1a1a2e;
+  letter-spacing: -0.02em;
+}
+
+.page-header p {
+  font-size: 14px;
+  color: #8b8fa3;
+  margin-top: 4px;
+}
+
+/* ── Sections ────────────────────────────────── */
+
+.form-section {
   background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  padding: 32px;
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 0 0 1px rgba(0, 0, 0, 0.02);
 }
 
-h1 {
-  font-size: 20px;
-  margin-bottom: 24px;
-  color: #111827;
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
 }
 
-h2 {
-  font-size: 13px;
+.section-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.section-icon.purple {
+  background: #f0f1ff;
+  color: #667eea;
+}
+
+.section-icon.blue {
+  background: #ebf5ff;
+  color: #3b82f6;
+}
+
+.section-icon.green {
+  background: #ecfdf5;
+  color: #10b981;
+}
+
+.section-icon.amber {
+  background: #fffbeb;
+  color: #f59e0b;
+}
+
+.section-title h2 {
+  font-size: 15px;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #6b7280;
-  margin: 20px 0 8px;
+  color: #1a1a2e;
+  letter-spacing: -0.01em;
 }
+
+/* ── Fields ──────────────────────────────────── */
 
 .field {
-  margin-bottom: 12px;
+  margin-bottom: 14px;
+}
+
+.field:last-child {
+  margin-bottom: 0;
 }
 
 .field label {
   display: block;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 500;
-  margin-bottom: 4px;
-  color: #374151;
+  margin-bottom: 5px;
+  color: #5a5e76;
+}
+
+.field label .required {
+  color: #ef4444;
+  margin-left: 2px;
 }
 
 .field input {
   width: 100%;
-  padding: 8px 12px;
-  border: 1px solid #d1d5db;
-  border-radius: 6px;
+  padding: 9px 13px;
+  border: 1.5px solid #e2e4ed;
+  border-radius: 9px;
   font-size: 14px;
-  transition: border-color 0.15s;
+  font-family: inherit;
+  color: #1a1a2e;
+  background: #fafbfc;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field input::placeholder {
+  color: #b8bcd0;
+}
+
+.field input:hover {
+  border-color: #c8cbe0;
 }
 
 .field input:focus {
   outline: none;
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  border-color: #667eea;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
 }
 
 .field-row {
@@ -71,36 +150,48 @@ h2 {
   flex: 1;
 }
 
+/* ── Actions ─────────────────────────────────── */
+
 .actions {
   display: flex;
   gap: 10px;
-  margin-top: 24px;
+  margin-top: 8px;
 }
 
 .btn {
-  padding: 10px 20px;
+  padding: 11px 24px;
   border: none;
-  border-radius: 6px;
+  border-radius: 10px;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.15s;
+  font-family: inherit;
+  transition: background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 .btn-primary {
-  background: #2563eb;
+  background: linear-gradient(135deg, #667eea 0%, #5a67d8 100%);
   color: #fff;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
 }
 
 .btn-primary:hover {
-  background: #1d4ed8;
+  box-shadow: 0 4px 16px rgba(102, 126, 234, 0.4);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: 0 1px 4px rgba(102, 126, 234, 0.3);
 }
 
 .btn-secondary {
-  background: #f3f4f6;
-  color: #374151;
+  background: #fff;
+  color: #5a5e76;
+  border: 1.5px solid #e2e4ed;
 }
 
 .btn-secondary:hover {
-  background: #e5e7eb;
+  background: #f5f6fa;
+  border-color: #c8cbe0;
 }

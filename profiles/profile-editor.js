@@ -13,6 +13,7 @@ async function init() {
 
   if (editingId) {
     document.getElementById('page-title').textContent = 'Edit Profile';
+    document.getElementById('page-subtitle').textContent = 'Update your autofill profile details.';
     const profile = await FillerStorage.getProfile(editingId);
     if (profile) {
       populateForm(profile);
