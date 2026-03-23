@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Filler — Test Forms</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, sans-serif; background: #f3f4f6; padding: 40px; }
+    h1 { margin-bottom: 24px; }
+    h2 { margin: 32px 0 12px; color: #374151; font-size: 16px; border-bottom: 2px solid #e5e7eb; padding-bottom: 6px; }
+    .form-section { background: #fff; padding: 24px; border-radius: 8px; margin-bottom: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 4px; color: #374151; }
+    input, select, textarea { width: 100%; padding: 8px 10px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 14px; margin-bottom: 12px; }
+    input:focus, select:focus { outline: none; border-color: #2563eb; }
+    .row { display: flex; gap: 12px; }
+    .row > div { flex: 1; }
+    button[type="submit"] { background: #2563eb; color: #fff; border: none; padding: 10px 20px; border-radius: 6px; font-size: 14px; cursor: pointer; margin-top: 8px; }
+    .hint { font-size: 11px; color: #9ca3af; margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+  <h1>Filler Test Forms</h1>
+  <p class="hint">Load the Filler extension, then test autofill and form submission detection on these forms.</p>
+
+  <!-- ═══════════════════════════════════════ -->
+  <h2>1. Standard Form (common names)</h2>
+  <div class="form-section">
+    <form id="form-standard">
+      <div class="row">
+        <div>
+          <label for="firstName">First Name</label>
+          <input type="text" id="firstName" name="firstName">
+        </div>
+        <div>
+          <label for="lastName">Last Name</label>
+          <input type="text" id="lastName" name="lastName">
+        </div>
+      </div>
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email">
+      <label for="phone">Phone</label>
+      <input type="tel" id="phone" name="phone">
+      <label for="company">Company</label>
+      <input type="text" id="company" name="company">
+      <label for="address1">Address</label>
+      <input type="text" id="address1" name="address1">
+      <label for="address2">Address Line 2</label>
+      <input type="text" id="address2" name="address2">
+      <div class="row">
+        <div>
+          <label for="city">City</label>
+          <input type="text" id="city" name="city">
+        </div>
+        <div>
+          <label for="state">State</label>
+          <input type="text" id="state" name="state">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="zip">ZIP Code</label>
+          <input type="text" id="zip" name="zip">
+        </div>
+        <div>
+          <label for="country">Country</label>
+          <select id="country" name="country">
+            <option value="">Select...</option>
+            <option value="US">United States</option>
+            <option value="CA">Canada</option>
+            <option value="GB">United Kingdom</option>
+            <option value="FR">France</option>
+            <option value="DE">Germany</option>
+          </select>
+        </div>
+      </div>
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <h2>2. Autocomplete Form (autocomplete attributes, odd names)</h2>
+  <div class="form-section">
+    <form id="form-autocomplete">
+      <div class="row">
+        <div>
+          <label for="ac-f1">Given</label>
+          <input type="text" id="ac-f1" name="f1" autocomplete="given-name">
+        </div>
+        <div>
+          <label for="ac-f2">Family</label>
+          <input type="text" id="ac-f2" name="f2" autocomplete="family-name">
+        </div>
+      </div>
+      <label for="ac-f3">Mail</label>
+      <input type="text" id="ac-f3" name="f3" autocomplete="email">
+      <label for="ac-f4">Telephone</label>
+      <input type="text" id="ac-f4" name="f4" autocomplete="tel">
+      <label for="ac-f5">Org</label>
+      <input type="text" id="ac-f5" name="f5" autocomplete="organization">
+      <label for="ac-f6">Street</label>
+      <input type="text" id="ac-f6" name="f6" autocomplete="street-address">
+      <label for="ac-f7">Line 2</label>
+      <input type="text" id="ac-f7" name="f7" autocomplete="address-line2">
+      <div class="row">
+        <div>
+          <label for="ac-f8">Level 2</label>
+          <input type="text" id="ac-f8" name="f8" autocomplete="address-level2">
+        </div>
+        <div>
+          <label for="ac-f9">Level 1</label>
+          <input type="text" id="ac-f9" name="f9" autocomplete="address-level1">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="ac-f10">Postal</label>
+          <input type="text" id="ac-f10" name="f10" autocomplete="postal-code">
+        </div>
+        <div>
+          <label for="ac-f11">Country</label>
+          <input type="text" id="ac-f11" name="f11" autocomplete="country-name">
+        </div>
+      </div>
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <h2>3. Label-Only Form (generic ids, labels are the only signal)</h2>
+  <div class="form-section">
+    <form id="form-labels">
+      <div class="row">
+        <div>
+          <label for="lbl-a">First Name</label>
+          <input type="text" id="lbl-a" name="a">
+        </div>
+        <div>
+          <label for="lbl-b">Last Name</label>
+          <input type="text" id="lbl-b" name="b">
+        </div>
+      </div>
+      <label for="lbl-c">Email Address</label>
+      <input type="text" id="lbl-c" name="c">
+      <label for="lbl-d">Phone Number</label>
+      <input type="text" id="lbl-d" name="d">
+      <label for="lbl-e">Street Address</label>
+      <input type="text" id="lbl-e" name="e">
+      <div class="row">
+        <div>
+          <label for="lbl-f">City</label>
+          <input type="text" id="lbl-f" name="f">
+        </div>
+        <div>
+          <label for="lbl-g">State</label>
+          <input type="text" id="lbl-g" name="g">
+        </div>
+      </div>
+      <label for="lbl-h">Zip Code</label>
+      <input type="text" id="lbl-h" name="h">
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <h2>4. Placeholder-Only Form</h2>
+  <div class="form-section">
+    <form id="form-placeholder">
+      <div class="row">
+        <div><input type="text" name="x1" placeholder="First Name"></div>
+        <div><input type="text" name="x2" placeholder="Last Name"></div>
+      </div>
+      <input type="text" name="x3" placeholder="Email address">
+      <input type="text" name="x4" placeholder="Phone number">
+      <input type="text" name="x5" placeholder="Street address">
+      <input type="text" name="x6" placeholder="City">
+      <div class="row">
+        <div><input type="text" name="x7" placeholder="State / Province"></div>
+        <div><input type="text" name="x8" placeholder="Zip / Postal Code"></div>
+      </div>
+      <input type="text" name="x9" placeholder="Country">
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <h2>5. Minimal Form (only email + name — should partially fill, no save prompt)</h2>
+  <div class="form-section">
+    <form id="form-minimal">
+      <label for="min-name">Name</label>
+      <input type="text" id="min-name" name="name">
+      <label for="min-email">Email</label>
+      <input type="email" id="min-email" name="email">
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <script>
+    // Prevent actual form submission — just log it
+    document.querySelectorAll('form').forEach(form => {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        console.log(`[Test] Form "${form.id}" submitted.`);
+        alert(`Form "${form.id}" submitted! (Check if Filler save prompt appears)`);
+      });
+    });
+  </script>
+</body>
+</html>

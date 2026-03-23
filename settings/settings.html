@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Filler — Settings</title>
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <div class="settings-container">
+    <h1>Settings</h1>
+
+    <div class="setting-row">
+      <div class="setting-info">
+        <div class="setting-label">Listen to form submissions</div>
+        <div class="setting-desc">
+          When enabled, Filler will detect form submissions that contain address fields
+          and prompt you to save the data as a new profile or update an existing one.
+        </div>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="toggle-listen">
+        <span class="toggle-slider"></span>
+      </label>
+    </div>
+
+    <div class="setting-footer">
+      <p>All data is stored locally on this device.</p>
+    </div>
+  </div>
+
+  <script src="../lib/constants.js"></script>
+  <script src="../lib/storage.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>

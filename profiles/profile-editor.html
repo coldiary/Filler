@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Filler — Profile Editor</title>
+  <link rel="stylesheet" href="profile-editor.css">
+</head>
+<body>
+  <div class="editor-container">
+    <h1 id="page-title">New Profile</h1>
+
+    <form id="profile-form">
+      <div class="field">
+        <label for="field-label">Profile Label *</label>
+        <input type="text" id="field-label" name="label" required placeholder="e.g. QA Standard User">
+      </div>
+
+      <h2>Name</h2>
+      <div class="field-row">
+        <div class="field">
+          <label for="field-firstName">First Name</label>
+          <input type="text" id="field-firstName" name="firstName" placeholder="Jane">
+        </div>
+        <div class="field">
+          <label for="field-lastName">Last Name</label>
+          <input type="text" id="field-lastName" name="lastName" placeholder="Doe">
+        </div>
+      </div>
+
+      <h2>Contact</h2>
+      <div class="field-row">
+        <div class="field">
+          <label for="field-email">Email</label>
+          <input type="email" id="field-email" name="email" placeholder="jane@example.com">
+        </div>
+        <div class="field">
+          <label for="field-phone">Phone</label>
+          <input type="tel" id="field-phone" name="phone" placeholder="+1-555-123-4567">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="field-company">Company</label>
+        <input type="text" id="field-company" name="company" placeholder="Acme Corp">
+      </div>
+
+      <h2>Address</h2>
+      <div class="field">
+        <label for="field-addressLine1">Address Line 1</label>
+        <input type="text" id="field-addressLine1" name="addressLine1" placeholder="123 Main St">
+      </div>
+      <div class="field">
+        <label for="field-addressLine2">Address Line 2</label>
+        <input type="text" id="field-addressLine2" name="addressLine2" placeholder="Apt 4B">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="field-city">City</label>
+          <input type="text" id="field-city" name="city" placeholder="Springfield">
+        </div>
+        <div class="field">
+          <label for="field-state">State / Province</label>
+          <input type="text" id="field-state" name="state" placeholder="IL">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="field-zip">ZIP / Postal Code</label>
+          <input type="text" id="field-zip" name="zip" placeholder="62704">
+        </div>
+        <div class="field">
+          <label for="field-country">Country</label>
+          <input type="text" id="field-country" name="country" placeholder="US">
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary">Save Profile</button>
+        <button type="button" id="btn-cancel" class="btn btn-secondary">Cancel</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="../lib/constants.js"></script>
+  <script src="../lib/storage.js"></script>
+  <script src="profile-editor.js"></script>
+</body>
+</html>
