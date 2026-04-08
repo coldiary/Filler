@@ -15,7 +15,8 @@ if (!(window as unknown as Record<string, boolean>).__fillerSavePromptInstalled)
   let existingProfiles: Record<string, Profile> = {};
 
   // Single persistent listener
-  chrome.runtime.onMessage.addListener((message) => {
+  chrome.runtime.onMessage.addListener((message, sender) => {
+    if (sender.id !== chrome.runtime.id) return;
     if (message.type === MESSAGE_TYPES.SHOW_SAVE_PROMPT) {
       // Remove any existing prompt before showing a new one
       const existing = document.getElementById('filler-save-prompt-host');

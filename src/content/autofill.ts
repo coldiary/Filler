@@ -10,7 +10,8 @@ for (const [code, name] of Object.entries(COUNTRY_MAP)) {
   reverseCountry[code.toLowerCase()] = name.toLowerCase();
 }
 
-chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  if (sender.id !== chrome.runtime.id) return;
   if (message.type !== MESSAGE_TYPES.AUTOFILL) return;
 
   const profile: Profile = message.profile;

@@ -7,10 +7,12 @@ import { FillerStorage } from '../lib/storage';
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   switch (message.type) {
     case MESSAGE_TYPES.FORM_SUBMITTED:
+      if (!message.data || typeof message.data !== 'object' || typeof message.formType !== 'string') break;
       handleFormSubmitted(message.data, message.formType, sender.tab);
       break;
 
     case MESSAGE_TYPES.SAVE_PROFILE:
+      if (!message.profile || typeof message.profile !== 'object') break;
       FillerStorage.saveProfile(message.profile).then(sendResponse);
       return true; // async response
 
