@@ -1,33 +1,49 @@
 // Filler — Save Prompt (injected into page)
 // Creates a shadow-DOM panel prompting the user to save or update a profile.
 
-(() => {
-  // Prevent registering multiple listeners across re-injections
-  if (window.__fillerSavePromptInstalled) return;
-  window.__fillerSavePromptInstalled = true;
+import type { Profile } from '../types';
+import { MESSAGE_TYPES } from '../types';
+import { getFormType, getFieldDef } from '../lib/constants';
+import { escHtml } from '../lib/utils';
 
-  let extractedData = null;
-  let existingProfiles = {};
+// Prevent registering multiple listeners across re-injections
+if (!(window as unknown as Record<string, boolean>).__fillerSavePromptInstalled) {
+  (window as unknown as Record<string, boolean>).__fillerSavePromptInstalled = true;
+
+  let extractedData: Record<string, string> | null = null;
+  let detectedFormType = 'address';
+  let existingProfiles: Record<string, Profile> = {};
 
   // Single persistent listener
   chrome.runtime.onMessage.addListener((message) => {
-    if (message.type === 'SHOW_SAVE_PROMPT') {
+    if (message.type === MESSAGE_TYPES.SHOW_SAVE_PROMPT) {
       // Remove any existing prompt before showing a new one
       const existing = document.getElementById('filler-save-prompt-host');
       if (existing) existing.remove();
 
       extractedData = message.data;
+      detectedFormType = message.formType || 'address';
       loadProfilesAndShow();
     }
   });
 
-  async function loadProfilesAndShow() {
+  async function loadProfilesAndShow(): Promise<void> {
     const { profiles } = await chrome.storage.local.get('profiles');
-    existingProfiles = profiles || {};
+    existingProfiles = (profiles as Record<string, Profile>) || {};
     render();
   }
 
-  function render() {
+  function getTypeLabel(typeKey: string): string {
+    const typeDef = getFormType(typeKey);
+    return typeDef.label;
+  }
+
+  function isFieldSensitive(typeKey: string, fieldKey: string): boolean {
+    const fieldDef = getFieldDef(typeKey, fieldKey);
+    return !!fieldDef?.sensitive;
+  }
+
+  function render(): void {
     // Create host element
     const host = document.createElement('div');
     host.id = 'filler-save-prompt-host';
@@ -37,13 +53,15 @@
 
     const shadow = host.attachShadow({ mode: 'closed' });
 
-    // Find matching profiles and list all profiles
+    // Find matching profiles (same type only) and list all same-type profiles
     const matches = findMatchingProfiles();
     const matchIds = new Set(matches.map(m => m.id));
     const otherProfiles = Object.entries(existingProfiles)
-      .filter(([id]) => !matchIds.has(id))
+      .filter(([id, p]) => !matchIds.has(id) && (p.type || 'address') === detectedFormType)
       .map(([id, p]) => ({ id, label: p.label || 'Untitled' }))
       .sort((a, b) => a.label.localeCompare(b.label));
+
+    const typeLabel = getTypeLabel(detectedFormType);
 
     shadow.innerHTML = `
       <style>
@@ -153,6 +171,16 @@
           background: #fff;
           box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
         }
+        .type-tag {
+          display: inline-block;
+          font-size: 10px;
+          font-weight: 600;
+          padding: 2px 8px;
+          border-radius: 4px;
+          background: rgba(255,255,255,0.2);
+          margin-left: 6px;
+          vertical-align: middle;
+        }
         .actions {
           display: flex;
           gap: 8px;
@@ -223,7 +251,7 @@
             <div class="header-icon">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
             </div>
-            <span>Save Profile?</span>
+            <span>Save ${escHtml(typeLabel)}?<span class="type-tag">${escHtml(typeLabel)}</span></span>
           </div>
           <button class="btn-close" id="btn-close">&times;</button>
         </div>
@@ -236,14 +264,14 @@
               ${matches.length ? `<optgroup label="Suggested matches">` +
                 matches.map(m => `<option value="${m.id}">Update: ${escHtml(m.label)}</option>`).join('') +
                 `</optgroup>` : ''}
-              ${otherProfiles.length ? `<optgroup label="Other profiles">` +
+              ${otherProfiles.length ? `<optgroup label="Other ${escHtml(typeLabel.toLowerCase())} profiles">` +
                 otherProfiles.map(p => `<option value="${p.id}">Update: ${escHtml(p.label)}</option>`).join('') +
                 `</optgroup>` : ''}
             </select>
           </div>
           <div class="field" id="label-field">
             <label for="save-label">Profile Label</label>
-            <input type="text" id="save-label" placeholder="e.g. QA Standard User">
+            <input type="text" id="save-label" placeholder="e.g. ${detectedFormType === 'login' ? 'GitHub Login' : 'QA Standard User'}">
           </div>
           <div class="actions">
             <button class="btn btn-save" id="btn-save">Save</button>
@@ -254,26 +282,28 @@
     `;
 
     // Populate preview
-    const preview = shadow.getElementById('preview');
-    const previewParts = [];
-    for (const [key, val] of Object.entries(extractedData)) {
-      previewParts.push(`<strong>${escHtml(key)}:</strong> ${escHtml(val)}`);
+    const preview = shadow.getElementById('preview')!;
+    const previewParts: string[] = [];
+    for (const [key, val] of Object.entries(extractedData!)) {
+      // Mask sensitive values in preview
+      const displayVal = isFieldSensitive(detectedFormType, key) ? '\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022' : val;
+      previewParts.push(`<strong>${escHtml(key)}:</strong> ${escHtml(displayVal)}`);
     }
     preview.innerHTML = previewParts.join('<br>');
 
     // Toggle label field visibility based on mode
-    const modeSelect = shadow.getElementById('save-mode');
-    const labelField = shadow.getElementById('label-field');
+    const modeSelect = shadow.getElementById('save-mode') as HTMLSelectElement;
+    const labelField = shadow.getElementById('label-field')!;
     modeSelect.addEventListener('change', () => {
       labelField.style.display = modeSelect.value === 'new' ? '' : 'none';
     });
 
     // Close
     let closing = false;
-    const close = () => {
+    const close = (): void => {
       if (closing) return;
       closing = true;
-      const panel = shadow.querySelector('.panel');
+      const panel = shadow.querySelector('.panel') as HTMLElement;
       panel.style.animation = 'none';
       void panel.offsetHeight; // force reflow before transition
       panel.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
@@ -281,27 +311,27 @@
       panel.style.transform = 'translateY(8px) scale(0.98)';
       setTimeout(() => host.remove(), 200);
     };
-    shadow.getElementById('btn-close').addEventListener('click', close);
-    shadow.getElementById('btn-dismiss').addEventListener('click', close);
+    shadow.getElementById('btn-close')!.addEventListener('click', close);
+    shadow.getElementById('btn-dismiss')!.addEventListener('click', close);
 
     // Save
-    shadow.getElementById('btn-save').addEventListener('click', async () => {
+    shadow.getElementById('btn-save')!.addEventListener('click', async () => {
       const mode = modeSelect.value;
-      let profile;
+      let profile: Partial<Profile>;
 
       if (mode === 'new') {
-        const label = shadow.getElementById('save-label').value.trim() || 'Imported Profile';
-        profile = { ...extractedData, label };
+        const label = (shadow.getElementById('save-label') as HTMLInputElement).value.trim() || 'Imported Profile';
+        profile = { ...extractedData, label, type: detectedFormType };
       } else {
         // Update existing
         const existing = existingProfiles[mode];
         profile = { ...existing, ...extractedData, id: mode };
       }
 
-      await chrome.runtime.sendMessage({ type: 'SAVE_PROFILE', profile });
+      await chrome.runtime.sendMessage({ type: MESSAGE_TYPES.SAVE_PROFILE, profile });
 
       // Show success
-      shadow.getElementById('panel-body').innerHTML = `
+      shadow.getElementById('panel-body')!.innerHTML = `
         <div class="success">
           <div class="success-icon">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
@@ -315,16 +345,19 @@
     document.body.appendChild(host);
   }
 
-  function findMatchingProfiles() {
+  function findMatchingProfiles(): Array<{ id: string; label: string; ratio: number }> {
     if (!extractedData) return [];
-    const dataKeys = Object.keys(extractedData).filter(k => extractedData[k]);
+    const dataKeys = Object.keys(extractedData).filter(k => extractedData![k]);
     if (dataKeys.length === 0) return [];
 
-    const matches = [];
+    const matches: Array<{ id: string; label: string; ratio: number }> = [];
     for (const [id, profile] of Object.entries(existingProfiles)) {
+      // Only match profiles of the same type
+      if ((profile.type || 'address') !== detectedFormType) continue;
+
       let matchCount = 0;
       for (const key of dataKeys) {
-        if (profile[key] && profile[key].toLowerCase() === extractedData[key].toLowerCase()) {
+        if (profile[key] && profile[key]!.toLowerCase() === extractedData![key].toLowerCase()) {
           matchCount++;
         }
       }
@@ -335,10 +368,4 @@
     }
     return matches.sort((a, b) => b.ratio - a.ratio);
   }
-
-  function escHtml(str) {
-    const d = document.createElement('span');
-    d.textContent = str || '';
-    return d.innerHTML;
-  }
-})();
+}

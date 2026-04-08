@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="popup.css">
+  <link rel="stylesheet" href="./popup.css">
 </head>
 <body>
   <div class="header">
@@ -18,9 +18,13 @@
 
   <!-- ── Profiles view ──────────────────────── -->
   <div id="view-profiles">
-    <div id="profile-list" class="profile-list">
-      <!-- Populated by popup.js -->
+    <div class="filter-bar">
+      <select id="type-filter" class="type-filter">
+        <option value="all">All Types</option>
+      </select>
     </div>
+
+    <div id="profile-list" class="profile-list"></div>
 
     <div id="empty-state" class="empty-state" hidden>
       <div class="empty-state-icon">
@@ -29,7 +33,7 @@
           <circle cx="12" cy="7" r="4"/>
         </svg>
       </div>
-      <p><strong>No profiles yet</strong> Add your first profile to start autofilling forms.</p>
+      <p id="empty-state-text"><strong>No profiles yet</strong> Add your first profile to start autofilling forms.</p>
     </div>
 
     <div class="footer">
@@ -64,8 +68,6 @@
     </div>
   </div>
 
-  <script src="../lib/constants.js"></script>
-  <script src="../lib/storage.js"></script>
-  <script src="popup.js"></script>
+  <script type="module" src="./popup.ts"></script>
 </body>
 </html>

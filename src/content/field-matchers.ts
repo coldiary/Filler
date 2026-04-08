@@ -1,7 +1,10 @@
-// Filler — Field Matching Heuristics
+import type { FieldMatcher, ExtractionResult } from '../types';
+import { FORM_TYPES, getFormType } from '../lib/constants';
+
+// ── Field Matching Heuristics ──────────────────────────────────────
 // Scores DOM elements against profile field keys to find the best match.
 
-const FIELD_MATCHERS = {
+const FIELD_MATCHERS: Record<string, FieldMatcher> = {
   firstName: {
     autocomplete: ['given-name'],
     namePatterns: [/first.?name/i, /fname/i, /given.?name/i, /prenom/i],
@@ -20,8 +23,8 @@ const FIELD_MATCHERS = {
     autocomplete: ['email'],
     namePatterns: [/e?.?mail/i],
     idPatterns:   [/e?.?mail/i],
-    labelPatterns: [/e[\-\s]?mail/i],
-    placeholderPatterns: [/e[\-\s]?mail/i],
+    labelPatterns: [/e[-\s]?mail/i],
+    placeholderPatterns: [/e[-\s]?mail/i],
     typeMatch: 'email',
   },
   phone: {
@@ -81,27 +84,39 @@ const FIELD_MATCHERS = {
     labelPatterns: [/country/i],
     placeholderPatterns: [/country/i],
   },
+  // ── Login-specific matchers ──────────────────────────────
+  username: {
+    autocomplete: ['username'],
+    namePatterns: [/user.?name/i, /login/i, /userid/i, /user.?id/i],
+    idPatterns:   [/user.?name/i, /login/i, /userid/i, /user.?id/i],
+    labelPatterns: [/user\s*name/i, /login/i, /user\s*id/i],
+    placeholderPatterns: [/user\s*name/i, /login/i],
+  },
+  password: {
+    autocomplete: ['current-password', 'new-password'],
+    namePatterns: [/pass(?:word)?/i, /pwd/i],
+    idPatterns:   [/pass(?:word)?/i, /pwd/i],
+    labelPatterns: [/password/i],
+    placeholderPatterns: [/password/i],
+    typeMatch: 'password',
+  },
 };
 
-/**
- * Get the label text associated with an input element.
- */
-function _getLabelText(el) {
+/** Get the label text associated with an input element. */
+function getLabelText(el: HTMLElement): string {
   // Via for/id
   if (el.id) {
     const label = document.querySelector(`label[for="${CSS.escape(el.id)}"]`);
-    if (label) return label.textContent.trim();
+    if (label) return label.textContent?.trim() || '';
   }
   // Via containment
   const parent = el.closest('label');
-  if (parent) return parent.textContent.trim();
+  if (parent) return parent.textContent?.trim() || '';
   return '';
 }
 
-/**
- * Score an element against a single field matcher.
- */
-function _scoreElement(el, matcher) {
+/** Score an element against a single field matcher. */
+function scoreElement(el: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement, matcher: FieldMatcher): number {
   let score = 0;
 
   // 1. Autocomplete attribute (100 pts)
@@ -123,12 +138,12 @@ function _scoreElement(el, matcher) {
   }
 
   // 4. type attribute (40 pts)
-  if (matcher.typeMatch && el.type === matcher.typeMatch) {
+  if (matcher.typeMatch && (el as HTMLInputElement).type === matcher.typeMatch) {
     score += 40;
   }
 
   // 5. Label text (30 pts)
-  const labelText = _getLabelText(el);
+  const labelText = getLabelText(el);
   if (labelText && matcher.labelPatterns?.some(p => p.test(labelText))) {
     score += 30;
   }
@@ -148,24 +163,35 @@ function _scoreElement(el, matcher) {
   return score;
 }
 
+type FormElement = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+
 /**
  * Find the best DOM element for each profile field key.
- * Returns a Map of fieldKey → element.
- * @param {Element} [root=document] — scope to search within
+ * Returns a Map of fieldKey -> element.
  */
-function findFieldMappings(root) {
-  root = root || document;
-  const inputs = root.querySelectorAll('input, select, textarea');
+export function findFieldMappings(root: Element | Document, typeKey?: string): Map<string, FormElement> {
+  const container = root || document;
+  const inputs = container.querySelectorAll<FormElement>('input, select, textarea');
   const visible = Array.from(inputs).filter(el => {
-    return el.offsetParent !== null || el.type === 'hidden';
+    return (el as HTMLElement).offsetParent !== null || (el as HTMLInputElement).type === 'hidden';
   });
 
-  // Build a scored list: [{ fieldKey, element, score }]
-  const scored = [];
+  // Determine which field keys to match
+  let allowedKeys: Set<string> | null = null;
+  if (typeKey) {
+    const formType = getFormType(typeKey);
+    allowedKeys = new Set(formType.fields.map(f => f.key));
+  }
+
+  // Build a scored list
+  const scored: Array<{ fieldKey: string; element: FormElement; score: number }> = [];
   for (const [fieldKey, matcher] of Object.entries(FIELD_MATCHERS)) {
+    if (allowedKeys && !allowedKeys.has(fieldKey)) continue;
     for (const el of visible) {
-      if (el.type === 'hidden' || el.type === 'submit' || el.type === 'button') continue;
-      const score = _scoreElement(el, matcher);
+      if ((el as HTMLInputElement).type === 'hidden' ||
+          (el as HTMLInputElement).type === 'submit' ||
+          (el as HTMLInputElement).type === 'button') continue;
+      const score = scoreElement(el, matcher);
       if (score > 0) {
         scored.push({ fieldKey, element: el, score });
       }
@@ -175,11 +201,11 @@ function findFieldMappings(root) {
   // Sort by descending score
   scored.sort((a, b) => b.score - a.score);
 
-  // Greedy assignment: each element → 1 field, each field → 1 element
-  const fieldToElement = new Map();
-  const assignedElements = new Set();
+  // Greedy assignment: each element -> 1 field, each field -> 1 element
+  const fieldToElement = new Map<string, FormElement>();
+  const assignedElements = new Set<FormElement>();
 
-  for (const { fieldKey, element, score } of scored) {
+  for (const { fieldKey, element } of scored) {
     if (fieldToElement.has(fieldKey)) continue;
     if (assignedElements.has(element)) continue;
     fieldToElement.set(fieldKey, element);
@@ -190,35 +216,49 @@ function findFieldMappings(root) {
 }
 
 /**
- * Extract a partial profile from form fields.
- * Returns { profileData, addressFieldCount }.
+ * Extract a partial profile from form fields and detect the form type.
  */
-function extractProfileFromForm(formEl) {
+export function extractProfileFromForm(formEl: HTMLFormElement): ExtractionResult {
+  // Run all matchers (no type filter) to get full field mapping
   const mappings = findFieldMappings(formEl);
-  const profileData = {};
-  let addressFieldCount = 0;
-
-  const addressKeys = new Set([
-    'addressLine1', 'addressLine2', 'city', 'state', 'zip', 'country',
-    'firstName', 'lastName', 'phone', 'email',
-  ]);
+  const allData: Record<string, string> = {};
 
   for (const [fieldKey, el] of mappings) {
     const value = el.value?.trim();
     if (value) {
-      profileData[fieldKey] = value;
-      if (addressKeys.has(fieldKey)) addressFieldCount++;
+      allData[fieldKey] = value;
     }
   }
 
-  return { profileData, addressFieldCount };
-}
+  // For each registered type, count how many detection keys matched with non-empty values
+  let bestType: string | null = null;
+  let bestRatio = 0;
 
-// Expose globally for other content scripts
-if (typeof globalThis !== 'undefined') {
-  globalThis.FillerFieldMatchers = {
-    FIELD_MATCHERS,
-    findFieldMappings,
-    extractProfileFromForm,
-  };
+  for (const [typeKey, typeDef] of Object.entries(FORM_TYPES)) {
+    let matchCount = 0;
+    for (const key of typeDef.detectionKeys) {
+      if (allData[key]) matchCount++;
+    }
+    if (matchCount < typeDef.detectionThreshold) continue;
+    const ratio = matchCount / typeDef.detectionKeys.length;
+    if (ratio > bestRatio) {
+      bestRatio = ratio;
+      bestType = typeKey;
+    }
+  }
+
+  if (!bestType) {
+    return { profileData: allData, detectedType: null };
+  }
+
+  // Filter profileData to only the detected type's field keys
+  const typeFields = new Set(FORM_TYPES[bestType].fields.map(f => f.key));
+  const profileData: Record<string, string> = {};
+  for (const [key, val] of Object.entries(allData)) {
+    if (typeFields.has(key)) {
+      profileData[key] = val;
+    }
+  }
+
+  return { profileData, detectedType: bestType };
 }

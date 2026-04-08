@@ -56,6 +56,90 @@ body {
   transform: rotate(30deg);
 }
 
+/* ── Filter bar ─────────────────────────────── */
+
+.filter-bar {
+  padding: 8px 16px;
+  border-bottom: 1px solid #eef0f6;
+}
+
+.type-filter {
+  width: 100%;
+  padding: 7px 12px;
+  border: 1.5px solid #e2e4ed;
+  border-radius: 9px;
+  font-size: 13px;
+  font-family: inherit;
+  color: #1a1a2e;
+  background: #fafbfc;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%238b8fa3' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 28px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.type-filter:hover {
+  border-color: #c8cbe0;
+}
+
+.type-filter:focus {
+  outline: none;
+  border-color: #667eea;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* ── Type group headers ─────────────────────── */
+
+.type-group-header {
+  padding: 10px 16px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #8b8fa3;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.type-group-header:not(:first-child) {
+  margin-top: 4px;
+  border-top: 1px solid #f0f1f5;
+  padding-top: 12px;
+}
+
+.type-group-icon {
+  display: flex;
+  align-items: center;
+}
+
+.type-group-count {
+  margin-left: auto;
+  font-size: 10px;
+  font-weight: 600;
+  color: #b0b4c8;
+  background: #f0f1f5;
+  padding: 1px 6px;
+  border-radius: 8px;
+}
+
+/* ── Type badge ─────────────────────────────── */
+
+.type-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 4px;
+  margin-left: 6px;
+  vertical-align: middle;
+  letter-spacing: 0.01em;
+}
+
 /* ── Profile list ────────────────────────────── */
 
 .profile-list {

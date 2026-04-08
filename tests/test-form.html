@@ -183,7 +183,31 @@
   </div>
 
   <!-- ═══════════════════════════════════════ -->
-  <h2>5. Minimal Form (only email + name — should partially fill, no save prompt)</h2>
+  <h2>5. Login Form (username + password)</h2>
+  <div class="form-section">
+    <form id="form-login">
+      <label for="login-user">Username</label>
+      <input type="text" id="login-user" name="username" autocomplete="username">
+      <label for="login-email">Email</label>
+      <input type="email" id="login-email" name="email" autocomplete="email">
+      <label for="login-pass">Password</label>
+      <input type="password" id="login-pass" name="password" autocomplete="current-password">
+      <button type="submit">Sign In</button>
+    </form>
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <h2>6. Login Form — Placeholder Only (no labels, no autocomplete)</h2>
+  <div class="form-section">
+    <form id="form-login-placeholder">
+      <input type="text" name="user" placeholder="Username or email">
+      <input type="password" name="pwd" placeholder="Password">
+      <button type="submit">Log In</button>
+    </form>
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <h2>7. Minimal Form (only email + name — should partially fill, no save prompt)</h2>
   <div class="form-section">
     <form id="form-minimal">
       <label for="min-name">Name</label>
